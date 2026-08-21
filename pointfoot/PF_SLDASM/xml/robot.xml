@@ -1,0 +1,586 @@
+<mujoco model="pointfoot">
+    <compiler angle="radian" meshdir="../meshes/" />
+    <size njmax="500" nconmax="100" />
+
+    <default>
+        <light castshadow="false" diffuse="1 1 1" />
+        <camera fovy="60"/>
+        <default class="visual">
+            <geom contype="0" conaffinity="0" group="1" type="mesh" rgba="0.9 0.9 0.9 1.0"/>
+        </default>
+        <joint armature="0.01" damping="0.01"/>
+        <geom contype="1" conaffinity="1" condim="3" friction="0.6 0.005 0.0001" rgba="0.5 0.6 0.7 0.0" margin="0.001" group="0" />
+    </default>
+    <visual>
+        <rgba com="0.502 1.0 0 0.5" contactpoint="1.0 1.0 0.6 0.4" contactforce="0.2 0.98 0.2 0.8"/>
+        <scale com="0.2" forcewidth="0.05" contactwidth="0.10" contactheight="0.04"/>
+    </visual>
+
+    <asset>
+        <mesh name="base_Link" file="base_Link.STL" />
+        <mesh name="abad_L_Link" file="abad_L_Link.STL" />
+        <mesh name="hip_L_Link" file="hip_L_Link.STL" />
+        <mesh name="knee_L_Link" file="knee_L_Link.STL" />
+        <mesh name="foot_L_Link" file="foot_L_Link.STL" />
+        <mesh name="abad_R_Link" file="abad_R_Link.STL" />
+        <mesh name="hip_R_Link" file="hip_R_Link.STL" />
+        <mesh name="knee_R_Link" file="knee_R_Link.STL" />
+        <mesh name="foot_R_Link" file="foot_R_Link.STL" />
+        <mesh name="wave_vis_rough_00" file="wave_terrain/wave_vis_rough_00.obj" />
+        <mesh name="wave_vis_smooth_01" file="wave_terrain/wave_vis_smooth_01.obj" />
+        <mesh name="wave_vis_rough_02" file="wave_terrain/wave_vis_rough_02.obj" />
+        <mesh name="wave_vis_rubber_03" file="wave_terrain/wave_vis_rubber_03.obj" />
+        <mesh name="wave_vis_smooth_04" file="wave_terrain/wave_vis_smooth_04.obj" />
+        <mesh name="wave_vis_rubber_05" file="wave_terrain/wave_vis_rubber_05.obj" />
+        <mesh name="wave_vis_smooth_06" file="wave_terrain/wave_vis_smooth_06.obj" />
+        <mesh name="wave_vis_rough_07" file="wave_terrain/wave_vis_rough_07.obj" />
+        <mesh name="wave_vis_rubber_08" file="wave_terrain/wave_vis_rubber_08.obj" />
+        <mesh name="wave_vis_rough_09" file="wave_terrain/wave_vis_rough_09.obj" />
+        <mesh name="wave_vis_rubber_10" file="wave_terrain/wave_vis_rubber_10.obj" />
+        <mesh name="wave_vis_smooth_11" file="wave_terrain/wave_vis_smooth_11.obj" />
+
+    </asset>
+
+    <asset>
+        <texture type='skybox' builtin='gradient' width='512' height='512' rgb1="1.0 1.0 1.0" rgb2="1.0 1.0 1.0"/>
+        <texture name="texplane" type="2d" builtin="checker" rgb1="0.35 0.35 0.35" rgb2="0.55 0.55 0.55" width="512" height="512" mark="cross" markrgb=".8 .8 .8"/>
+        <material name="matplane" reflectance="0.0" texture="texplane" texrepeat="1 1" texuniform="true"/>
+    </asset>
+        <option timestep="0.001"/>
+
+    <worldbody>
+        <geom name="floor" rgba="0.5 0.6 0.7 1" pos="0 0 0" size="0 0 0.25" type="plane" material="matplane" condim="3"/>
+        <body name="scene_terrain_group" pos="0 0 0.0">
+            <!-- 黄色标准平地: 长5m -->
+            <geom pos="2.75 0.0 0.04" type="box" size="2.5 1.0 0.08" quat="1.0 0.0 0.0 0.0" rgba="0.7 0.7 0.5 1" friction="0.6 0.005 0.0001"/>
+
+            <!-- 连续波浪地形: 长4.20m, 变摩擦拆成12段随机排布(smooth=4/rough=4/rubber=4; 光滑μ=0.2/粗糙μ=0.8/橡胶μ=0.5), 峰谷高差随机5-12cm (实际5.5-11.3cm), 波长≈0.62m, seed=2026 -->
+            <geom name="wave_vis_rough_00" type="mesh" mesh="wave_vis_rough_00" pos="0 0 0" rgba="0.55 0.40 0.28 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_smooth_01" type="mesh" mesh="wave_vis_smooth_01" pos="0 0 0" rgba="0.75 0.80 0.90 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_rough_02" type="mesh" mesh="wave_vis_rough_02" pos="0 0 0" rgba="0.55 0.40 0.28 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_rubber_03" type="mesh" mesh="wave_vis_rubber_03" pos="0 0 0" rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_smooth_04" type="mesh" mesh="wave_vis_smooth_04" pos="0 0 0" rgba="0.75 0.80 0.90 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_rubber_05" type="mesh" mesh="wave_vis_rubber_05" pos="0 0 0" rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_smooth_06" type="mesh" mesh="wave_vis_smooth_06" pos="0 0 0" rgba="0.75 0.80 0.90 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_rough_07" type="mesh" mesh="wave_vis_rough_07" pos="0 0 0" rgba="0.55 0.40 0.28 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_rubber_08" type="mesh" mesh="wave_vis_rubber_08" pos="0 0 0" rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_rough_09" type="mesh" mesh="wave_vis_rough_09" pos="0 0 0" rgba="0.55 0.40 0.28 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_rubber_10" type="mesh" mesh="wave_vis_rubber_10" pos="0 0 0" rgba="0.25 0.25 0.28 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_vis_smooth_11" type="mesh" mesh="wave_vis_smooth_11" pos="0 0 0" rgba="0.75 0.80 0.90 1" contype="0" conaffinity="0" group="1"/>
+            <geom name="wave_col_rough_000" pos="5.2600 0.0 0.08963" type="box" size="0.01021 1.000 0.03000" quat="0.999808 0.000000 -0.019584 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_001" pos="5.2800 0.0 0.08826" type="box" size="0.01027 1.000 0.03000" quat="0.998345 0.000000 -0.057517 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_002" pos="5.3000 0.0 0.08555" type="box" size="0.01038 1.000 0.03000" quat="0.995766 0.000000 -0.091929 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_003" pos="5.3200 0.0 0.08158" type="box" size="0.01051 1.000 0.03000" quat="0.992650 0.000000 -0.121019 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_004" pos="5.3400 0.0 0.07650" type="box" size="0.01064 1.000 0.03000" quat="0.989640 0.000000 -0.143568 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_005" pos="5.3600 0.0 0.07051" type="box" size="0.01074 1.000 0.03000" quat="0.987299 0.000000 -0.158873 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_006" pos="5.3800 0.0 0.06388" type="box" size="0.01080 1.000 0.03000" quat="0.986026 0.000000 -0.166590 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_007" pos="5.4000 0.0 0.05692" type="box" size="0.01080 1.000 0.03000" quat="0.986026 0.000000 -0.166590 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_008" pos="5.4200 0.0 0.04999" type="box" size="0.01074 1.000 0.03000" quat="0.987299 0.000000 -0.158873 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_009" pos="5.4400 0.0 0.04345" type="box" size="0.01064 1.000 0.03000" quat="0.989640 0.000000 -0.143568 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_010" pos="5.4600 0.0 0.03765" type="box" size="0.01051 1.000 0.03000" quat="0.992650 0.000000 -0.121019 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_011" pos="5.4800 0.0 0.03294" type="box" size="0.01038 1.000 0.03000" quat="0.995766 0.000000 -0.091929 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_012" pos="5.5000 0.0 0.02961" type="box" size="0.01027 1.000 0.03000" quat="0.998345 0.000000 -0.057517 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_013" pos="5.5200 0.0 0.02789" type="box" size="0.01021 1.000 0.03000" quat="0.999808 0.000000 -0.019584 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_014" pos="5.5400 0.0 0.02812" type="box" size="0.01022 1.000 0.03000" quat="0.999560 0.000000 0.029669 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_015" pos="5.5600 0.0 0.03087" type="box" size="0.01036 1.000 0.03000" quat="0.996239 0.000000 0.086646 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_016" pos="5.5800 0.0 0.03612" type="box" size="0.01060 1.000 0.03000" quat="0.990550 0.000000 0.137154 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_017" pos="5.6000 0.0 0.04348" type="box" size="0.01089 1.000 0.03000" quat="0.983934 0.000000 0.178531 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_018" pos="5.6200 0.0 0.05245" type="box" size="0.01118 1.000 0.03000" quat="0.977790 0.000000 0.209586 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_019" pos="5.6400 0.0 0.06249" type="box" size="0.01141 1.000 0.03000" quat="0.973166 0.000000 0.230102 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_020" pos="5.6600 0.0 0.07306" type="box" size="0.01153 1.000 0.03000" quat="0.970707 0.000000 0.240266 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_021" pos="5.6800 0.0 0.08361" type="box" size="0.01153 1.000 0.03000" quat="0.970707 0.000000 0.240266 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_022" pos="5.7000 0.0 0.09360" type="box" size="0.01141 1.000 0.03000" quat="0.973166 0.000000 0.230102 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_023" pos="5.7200 0.0 0.10257" type="box" size="0.01118 1.000 0.03000" quat="0.977790 0.000000 0.209586 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_024" pos="5.7400 0.0 0.11009" type="box" size="0.01089 1.000 0.03000" quat="0.983934 0.000000 0.178531 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_025" pos="5.7600 0.0 0.11588" type="box" size="0.01060 1.000 0.03000" quat="0.990550 0.000000 0.137154 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_026" pos="5.7800 0.0 0.11978" type="box" size="0.01036 1.000 0.03000" quat="0.996239 0.000000 0.086646 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_027" pos="5.8000 0.0 0.12173" type="box" size="0.01022 1.000 0.03000" quat="0.999560 0.000000 0.029669 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_028" pos="5.8200 0.0 0.12179" type="box" size="0.01021 1.000 0.03000" quat="0.999665 0.000000 -0.025895 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_029" pos="5.8400 0.0 0.12005" type="box" size="0.01032 1.000 0.03000" quat="0.997123 0.000000 -0.075803 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_030" pos="5.8600 0.0 0.11658" type="box" size="0.01050 1.000 0.03000" quat="0.992717 0.000000 -0.120473 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_031" pos="5.8800 0.0 0.11146" type="box" size="0.01073 1.000 0.03000" quat="0.987512 0.000000 -0.157544 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_032" pos="5.9000 0.0 0.10485" type="box" size="0.01096 1.000 0.03000" quat="0.982600 0.000000 -0.185733 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_033" pos="5.9200 0.0 0.09700" type="box" size="0.01113 1.000 0.03000" quat="0.978855 0.000000 -0.204558 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_034" pos="5.9400 0.0 0.08826" type="box" size="0.01123 1.000 0.03000" quat="0.976845 0.000000 -0.213948 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_035" pos="5.9600 0.0 0.07906" type="box" size="0.01123 1.000 0.03000" quat="0.976845 0.000000 -0.213948 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_036" pos="5.9800 0.0 0.06985" type="box" size="0.01113 1.000 0.03000" quat="0.978855 0.000000 -0.204558 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_037" pos="6.0000 0.0 0.06112" type="box" size="0.01096 1.000 0.03000" quat="0.982600 0.000000 -0.185733 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_038" pos="6.0200 0.0 0.05335" type="box" size="0.01073 1.000 0.03000" quat="0.987512 0.000000 -0.157544 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_039" pos="6.0400 0.0 0.04699" type="box" size="0.01050 1.000 0.03000" quat="0.992717 0.000000 -0.120473 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_040" pos="6.0600 0.0 0.04247" type="box" size="0.01032 1.000 0.03000" quat="0.997123 0.000000 -0.075803 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_041" pos="6.0800 0.0 0.04012" type="box" size="0.01021 1.000 0.03000" quat="0.999665 0.000000 -0.025895 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_042" pos="6.1000 0.0 0.04007" type="box" size="0.01021 1.000 0.03000" quat="0.999717 0.000000 0.023778 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_043" pos="6.1200 0.0 0.04221" type="box" size="0.01030 1.000 0.03000" quat="0.997569 0.000000 0.069689 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_044" pos="6.1400 0.0 0.04632" type="box" size="0.01046 1.000 0.03000" quat="0.993822 0.000000 0.110984 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_045" pos="6.1600 0.0 0.05212" type="box" size="0.01065 1.000 0.03000" quat="0.989361 0.000000 0.145482 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_046" pos="6.1800 0.0 0.05923" type="box" size="0.01084 1.000 0.03000" quat="0.985115 0.000000 0.171895 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_047" pos="6.2000 0.0 0.06722" type="box" size="0.01099 1.000 0.03000" quat="0.981855 0.000000 0.189635 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_048" pos="6.2200 0.0 0.07567" type="box" size="0.01107 1.000 0.03000" quat="0.980097 0.000000 0.198518 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_049" pos="6.2400 0.0 0.08412" type="box" size="0.01107 1.000 0.03000" quat="0.980097 0.000000 0.198518 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_050" pos="6.2600 0.0 0.09215" type="box" size="0.01099 1.000 0.03000" quat="0.981855 0.000000 0.189635 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_051" pos="6.2800 0.0 0.09937" type="box" size="0.01084 1.000 0.03000" quat="0.985115 0.000000 0.171895 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_052" pos="6.3000 0.0 0.10548" type="box" size="0.01065 1.000 0.03000" quat="0.989361 0.000000 0.145482 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_053" pos="6.3200 0.0 0.11021" type="box" size="0.01046 1.000 0.03000" quat="0.993822 0.000000 0.110984 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_054" pos="6.3400 0.0 0.11343" type="box" size="0.01030 1.000 0.03000" quat="0.997569 0.000000 0.069689 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_055" pos="6.3600 0.0 0.11505" type="box" size="0.01021 1.000 0.03000" quat="0.999717 0.000000 0.023778 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_056" pos="6.3800 0.0 0.11506" type="box" size="0.01021 1.000 0.03000" quat="0.999725 0.000000 -0.023437 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_057" pos="6.4000 0.0 0.11346" type="box" size="0.01030 1.000 0.03000" quat="0.997637 0.000000 -0.068702 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_058" pos="6.4200 0.0 0.11028" type="box" size="0.01045 1.000 0.03000" quat="0.993993 0.000000 -0.109447 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_059" pos="6.4400 0.0 0.10560" type="box" size="0.01064 1.000 0.03000" quat="0.989647 0.000000 -0.143520 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_060" pos="6.4600 0.0 0.09958" type="box" size="0.01082 1.000 0.03000" quat="0.985507 0.000000 -0.169636 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_061" pos="6.4800 0.0 0.09246" type="box" size="0.01097 1.000 0.03000" quat="0.982323 0.000000 -0.187192 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_062" pos="6.5000 0.0 0.08454" type="box" size="0.01105 1.000 0.03000" quat="0.980606 0.000000 -0.195988 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_063" pos="6.5200 0.0 0.07621" type="box" size="0.01105 1.000 0.03000" quat="0.980606 0.000000 -0.195988 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_064" pos="6.5400 0.0 0.06789" type="box" size="0.01097 1.000 0.03000" quat="0.982323 0.000000 -0.187192 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_065" pos="6.5600 0.0 0.06001" type="box" size="0.01082 1.000 0.03000" quat="0.985507 0.000000 -0.169636 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_066" pos="6.5800 0.0 0.05301" type="box" size="0.01064 1.000 0.03000" quat="0.989647 0.000000 -0.143520 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_067" pos="6.6000 0.0 0.04730" type="box" size="0.01045 1.000 0.03000" quat="0.993993 0.000000 -0.109447 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_068" pos="6.6200 0.0 0.04326" type="box" size="0.01030 1.000 0.03000" quat="0.997637 0.000000 -0.068702 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_069" pos="6.6400 0.0 0.04115" type="box" size="0.01021 1.000 0.03000" quat="0.999725 0.000000 -0.023437 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_070" pos="6.6600 0.0 0.04138" type="box" size="0.01022 1.000 0.03000" quat="0.999457 0.000000 0.032959 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_071" pos="6.6800 0.0 0.04447" type="box" size="0.01039 1.000 0.03000" quat="0.995378 0.000000 0.096030 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_072" pos="6.7000 0.0 0.05038" type="box" size="0.01069 1.000 0.03000" quat="0.988469 0.000000 0.151421 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_073" pos="6.7200 0.0 0.05862" type="box" size="0.01105 1.000 0.03000" quat="0.980555 0.000000 0.196246 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_074" pos="6.7400 0.0 0.06863" type="box" size="0.01140 1.000 0.03000" quat="0.973312 0.000000 0.229484 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_075" pos="6.7600 0.0 0.07982" type="box" size="0.01167 1.000 0.03000" quat="0.967928 0.000000 0.251229 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_076" pos="6.7800 0.0 0.09158" type="box" size="0.01182 1.000 0.03000" quat="0.965086 0.000000 0.261935 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_077" pos="6.8000 0.0 0.10330" type="box" size="0.01182 1.000 0.03000" quat="0.965086 0.000000 0.261935 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_078" pos="6.8200 0.0 0.11439" type="box" size="0.01167 1.000 0.03000" quat="0.967928 0.000000 0.251229 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_079" pos="6.8400 0.0 0.12432" type="box" size="0.01140 1.000 0.03000" quat="0.973312 0.000000 0.229484 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_080" pos="6.8600 0.0 0.13264" type="box" size="0.01105 1.000 0.03000" quat="0.980555 0.000000 0.196246 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_081" pos="6.8800 0.0 0.13901" type="box" size="0.01069 1.000 0.03000" quat="0.988469 0.000000 0.151421 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_082" pos="6.9000 0.0 0.14327" type="box" size="0.01039 1.000 0.03000" quat="0.995378 0.000000 0.096030 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_083" pos="6.9200 0.0 0.14539" type="box" size="0.01022 1.000 0.03000" quat="0.999457 0.000000 0.032959 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_084" pos="6.9400 0.0 0.14535" type="box" size="0.01023 1.000 0.03000" quat="0.999371 0.000000 -0.035460 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_085" pos="6.9600 0.0 0.14311" type="box" size="0.01042 1.000 0.03000" quat="0.994669 0.000000 -0.103121 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_086" pos="6.9800 0.0 0.13857" type="box" size="0.01077 1.000 0.03000" quat="0.986776 0.000000 -0.162090 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_087" pos="7.0000 0.0 0.13176" type="box" size="0.01118 1.000 0.03000" quat="0.977842 0.000000 -0.209343 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_088" pos="7.0200 0.0 0.12285" type="box" size="0.01158 1.000 0.03000" quat="0.969763 0.000000 -0.244047 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_089" pos="7.0400 0.0 0.11217" type="box" size="0.01189 1.000 0.03000" quat="0.963813 0.000000 -0.266580 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_090" pos="7.0600 0.0 0.10024" type="box" size="0.01206 1.000 0.03000" quat="0.960691 0.000000 -0.277621 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_091" pos="7.0800 0.0 0.08762" type="box" size="0.01206 1.000 0.03000" quat="0.960691 0.000000 -0.277621 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_092" pos="7.1000 0.0 0.07497" type="box" size="0.01189 1.000 0.03000" quat="0.963813 0.000000 -0.266580 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_093" pos="7.1200 0.0 0.06291" type="box" size="0.01158 1.000 0.03000" quat="0.969763 0.000000 -0.244047 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_094" pos="7.1400 0.0 0.05211" type="box" size="0.01118 1.000 0.03000" quat="0.977842 0.000000 -0.209343 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_095" pos="7.1600 0.0 0.04319" type="box" size="0.01077 1.000 0.03000" quat="0.986776 0.000000 -0.162090 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_096" pos="7.1800 0.0 0.03678" type="box" size="0.01042 1.000 0.03000" quat="0.994669 0.000000 -0.103121 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_097" pos="7.2000 0.0 0.03341" type="box" size="0.01023 1.000 0.03000" quat="0.999371 0.000000 -0.035460 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_098" pos="7.2200 0.0 0.03304" type="box" size="0.01021 1.000 0.03000" quat="0.999809 0.000000 0.019550 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_099" pos="7.2400 0.0 0.03476" type="box" size="0.01027 1.000 0.03000" quat="0.998350 0.000000 0.057416 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_100" pos="7.2600 0.0 0.03808" type="box" size="0.01037 1.000 0.03000" quat="0.995780 0.000000 0.091771 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_101" pos="7.2800 0.0 0.04278" type="box" size="0.01051 1.000 0.03000" quat="0.992675 0.000000 0.120814 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_102" pos="7.3000 0.0 0.04857" type="box" size="0.01064 1.000 0.03000" quat="0.989675 0.000000 0.143330 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_103" pos="7.3200 0.0 0.05510" type="box" size="0.01074 1.000 0.03000" quat="0.987341 0.000000 0.158613 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_104" pos="7.3400 0.0 0.06202" type="box" size="0.01080 1.000 0.03000" quat="0.986072 0.000000 0.166319 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_105" pos="7.3600 0.0 0.06897" type="box" size="0.01080 1.000 0.03000" quat="0.986072 0.000000 0.166319 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_106" pos="7.3800 0.0 0.07559" type="box" size="0.01074 1.000 0.03000" quat="0.987341 0.000000 0.158613 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_107" pos="7.4000 0.0 0.08157" type="box" size="0.01064 1.000 0.03000" quat="0.989675 0.000000 0.143330 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_108" pos="7.4200 0.0 0.08664" type="box" size="0.01051 1.000 0.03000" quat="0.992675 0.000000 0.120814 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_109" pos="7.4400 0.0 0.09060" type="box" size="0.01037 1.000 0.03000" quat="0.995780 0.000000 0.091771 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_110" pos="7.4600 0.0 0.09330" type="box" size="0.01027 1.000 0.03000" quat="0.998350 0.000000 0.057416 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_111" pos="7.4800 0.0 0.09467" type="box" size="0.01021 1.000 0.03000" quat="0.999809 0.000000 0.019550 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_112" pos="7.5000 0.0 0.09450" type="box" size="0.01022 1.000 0.03000" quat="0.999551 0.000000 -0.029951 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_113" pos="7.5200 0.0 0.09253" type="box" size="0.01036 1.000 0.03000" quat="0.996169 0.000000 -0.087451 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_114" pos="7.5400 0.0 0.08860" type="box" size="0.01061 1.000 0.03000" quat="0.990379 0.000000 -0.138384 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_115" pos="7.5600 0.0 0.08276" type="box" size="0.01091 1.000 0.03000" quat="0.983654 0.000000 -0.180067 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_116" pos="7.5800 0.0 0.07517" type="box" size="0.01120 1.000 0.03000" quat="0.977417 0.000000 -0.211320 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_117" pos="7.6000 0.0 0.06613" type="box" size="0.01143 1.000 0.03000" quat="0.972728 0.000000 -0.231950 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_118" pos="7.6200 0.0 0.05604" type="box" size="0.01156 1.000 0.03000" quat="0.970235 0.000000 -0.242165 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_119" pos="7.6400 0.0 0.04539" type="box" size="0.01156 1.000 0.03000" quat="0.970235 0.000000 -0.242165 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_120" pos="7.6600 0.0 0.03472" type="box" size="0.01143 1.000 0.03000" quat="0.972728 0.000000 -0.231950 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_121" pos="7.6800 0.0 0.02458" type="box" size="0.01120 1.000 0.03000" quat="0.977417 0.000000 -0.211320 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_122" pos="7.7000 0.0 0.01552" type="box" size="0.01091 1.000 0.03000" quat="0.983654 0.000000 -0.180067 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_123" pos="7.7200 0.0 0.00808" type="box" size="0.01061 1.000 0.03000" quat="0.990379 0.000000 -0.138384 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_124" pos="7.7400 0.0 0.00277" type="box" size="0.01036 1.000 0.03000" quat="0.996169 0.000000 -0.087451 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_125" pos="7.7600 0.0 0.00000" type="box" size="0.01022 1.000 0.03000" quat="0.999551 0.000000 -0.029951 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_126" pos="7.7800 0.0 -0.00018" type="box" size="0.01021 1.000 0.03000" quat="0.999754 0.000000 0.022198 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_127" pos="7.8000 0.0 0.00180" type="box" size="0.01029 1.000 0.03000" quat="0.997878 0.000000 0.065111 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_128" pos="7.8200 0.0 0.00561" type="box" size="0.01042 1.000 0.03000" quat="0.994594 0.000000 0.103842 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_129" pos="7.8400 0.0 0.01100" type="box" size="0.01059 1.000 0.03000" quat="0.990661 0.000000 0.136350 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_130" pos="7.8600 0.0 0.01761" type="box" size="0.01076 1.000 0.03000" quat="0.986896 0.000000 0.161360 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_131" pos="7.8800 0.0 0.02506" type="box" size="0.01089 1.000 0.03000" quat="0.983989 0.000000 0.178227 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_132" pos="7.9000 0.0 0.03294" type="box" size="0.01096 1.000 0.03000" quat="0.982418 0.000000 0.186695 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_133" pos="7.9200 0.0 0.04082" type="box" size="0.01096 1.000 0.03000" quat="0.982418 0.000000 0.186695 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_134" pos="7.9400 0.0 0.04832" type="box" size="0.01089 1.000 0.03000" quat="0.983989 0.000000 0.178227 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_135" pos="7.9600 0.0 0.05509" type="box" size="0.01076 1.000 0.03000" quat="0.986896 0.000000 0.161360 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_136" pos="7.9800 0.0 0.06081" type="box" size="0.01059 1.000 0.03000" quat="0.990661 0.000000 0.136350 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_137" pos="8.0000 0.0 0.06525" type="box" size="0.01042 1.000 0.03000" quat="0.994594 0.000000 0.103842 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_138" pos="8.0200 0.0 0.06828" type="box" size="0.01029 1.000 0.03000" quat="0.997878 0.000000 0.065111 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_139" pos="8.0400 0.0 0.06981" type="box" size="0.01021 1.000 0.03000" quat="0.999754 0.000000 0.022198 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_140" pos="8.0600 0.0 0.06976" type="box" size="0.01021 1.000 0.03000" quat="0.999684 0.000000 -0.025120 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_141" pos="8.0800 0.0 0.06806" type="box" size="0.01031 1.000 0.03000" quat="0.997290 0.000000 -0.073566 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_142" pos="8.1000 0.0 0.06469" type="box" size="0.01049 1.000 0.03000" quat="0.993131 0.000000 -0.117009 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_143" pos="8.1200 0.0 0.05971" type="box" size="0.01070 1.000 0.03000" quat="0.988203 0.000000 -0.153150 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_144" pos="8.1400 0.0 0.05328" type="box" size="0.01091 1.000 0.03000" quat="0.983538 0.000000 -0.180703 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_145" pos="8.1600 0.0 0.04566" type="box" size="0.01108 1.000 0.03000" quat="0.979971 0.000000 -0.199141 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_146" pos="8.1800 0.0 0.03718" type="box" size="0.01117 1.000 0.03000" quat="0.978054 0.000000 -0.208352 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_147" pos="8.2000 0.0 0.02826" type="box" size="0.01117 1.000 0.03000" quat="0.978054 0.000000 -0.208352 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_148" pos="8.2200 0.0 0.01933" type="box" size="0.01108 1.000 0.03000" quat="0.979971 0.000000 -0.199141 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_149" pos="8.2400 0.0 0.01087" type="box" size="0.01091 1.000 0.03000" quat="0.983538 0.000000 -0.180703 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_150" pos="8.2600 0.0 0.00333" type="box" size="0.01070 1.000 0.03000" quat="0.988203 0.000000 -0.153150 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_151" pos="8.2800 0.0 -0.00282" type="box" size="0.01049 1.000 0.03000" quat="0.993131 0.000000 -0.117009 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_152" pos="8.3000 0.0 -0.00719" type="box" size="0.01031 1.000 0.03000" quat="0.997290 0.000000 -0.073566 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_153" pos="8.3200 0.0 -0.00946" type="box" size="0.01021 1.000 0.03000" quat="0.999684 0.000000 -0.025120 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_154" pos="8.3400 0.0 -0.00948" type="box" size="0.01021 1.000 0.03000" quat="0.999710 0.000000 0.024089 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_155" pos="8.3600 0.0 -0.00731" type="box" size="0.01030 1.000 0.03000" quat="0.997506 0.000000 0.070588 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_156" pos="8.3800 0.0 -0.00314" type="box" size="0.01046 1.000 0.03000" quat="0.993665 0.000000 0.112383 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_157" pos="8.4000 0.0 0.00274" type="box" size="0.01066 1.000 0.03000" quat="0.989097 0.000000 0.147266 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_158" pos="8.4200 0.0 0.00994" type="box" size="0.01086 1.000 0.03000" quat="0.984755 0.000000 0.173948 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_159" pos="8.4400 0.0 0.01805" type="box" size="0.01101 1.000 0.03000" quat="0.981424 0.000000 0.191853 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_160" pos="8.4600 0.0 0.02660" type="box" size="0.01109 1.000 0.03000" quat="0.979629 0.000000 0.200814 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_161" pos="8.4800 0.0 0.03516" type="box" size="0.01109 1.000 0.03000" quat="0.979629 0.000000 0.200814 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_162" pos="8.5000 0.0 0.04330" type="box" size="0.01101 1.000 0.03000" quat="0.981424 0.000000 0.191853 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_163" pos="8.5200 0.0 0.05062" type="box" size="0.01086 1.000 0.03000" quat="0.984755 0.000000 0.173948 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_164" pos="8.5400 0.0 0.05679" type="box" size="0.01066 1.000 0.03000" quat="0.989097 0.000000 0.147266 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_165" pos="8.5600 0.0 0.06159" type="box" size="0.01046 1.000 0.03000" quat="0.993665 0.000000 0.112383 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_166" pos="8.5800 0.0 0.06484" type="box" size="0.01030 1.000 0.03000" quat="0.997506 0.000000 0.070588 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_167" pos="8.6000 0.0 0.06648" type="box" size="0.01021 1.000 0.03000" quat="0.999710 0.000000 0.024089 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_168" pos="8.6200 0.0 0.06648" type="box" size="0.01021 1.000 0.03000" quat="0.999710 0.000000 -0.024089 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_169" pos="8.6400 0.0 0.06484" type="box" size="0.01030 1.000 0.03000" quat="0.997506 0.000000 -0.070588 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_170" pos="8.6600 0.0 0.06159" type="box" size="0.01046 1.000 0.03000" quat="0.993665 0.000000 -0.112383 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_171" pos="8.6800 0.0 0.05679" type="box" size="0.01066 1.000 0.03000" quat="0.989097 0.000000 -0.147266 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_172" pos="8.7000 0.0 0.05062" type="box" size="0.01086 1.000 0.03000" quat="0.984755 0.000000 -0.173948 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_173" pos="8.7200 0.0 0.04330" type="box" size="0.01101 1.000 0.03000" quat="0.981424 0.000000 -0.191853 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_174" pos="8.7400 0.0 0.03516" type="box" size="0.01109 1.000 0.03000" quat="0.979629 0.000000 -0.200814 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_175" pos="8.7600 0.0 0.02660" type="box" size="0.01109 1.000 0.03000" quat="0.979629 0.000000 -0.200814 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rough_176" pos="8.7800 0.0 0.01805" type="box" size="0.01101 1.000 0.03000" quat="0.981424 0.000000 -0.191853 0.000000" rgba="0.5 0.5 0.5 0" friction="0.8 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_177" pos="8.8000 0.0 0.00994" type="box" size="0.01086 1.000 0.03000" quat="0.984755 0.000000 -0.173948 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_178" pos="8.8200 0.0 0.00274" type="box" size="0.01066 1.000 0.03000" quat="0.989097 0.000000 -0.147266 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_179" pos="8.8400 0.0 -0.00314" type="box" size="0.01046 1.000 0.03000" quat="0.993665 0.000000 -0.112383 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_180" pos="8.8600 0.0 -0.00731" type="box" size="0.01030 1.000 0.03000" quat="0.997506 0.000000 -0.070588 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_181" pos="8.8800 0.0 -0.00948" type="box" size="0.01021 1.000 0.03000" quat="0.999710 0.000000 -0.024089 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_182" pos="8.9000 0.0 -0.00942" type="box" size="0.01021 1.000 0.03000" quat="0.999645 0.000000 0.026645 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_183" pos="8.9200 0.0 -0.00699" type="box" size="0.01033 1.000 0.03000" quat="0.996956 0.000000 0.077964 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_184" pos="8.9400 0.0 -0.00233" type="box" size="0.01052 1.000 0.03000" quat="0.992305 0.000000 0.123814 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_185" pos="8.9600 0.0 0.00422" type="box" size="0.01076 1.000 0.03000" quat="0.986828 0.000000 0.161770 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_186" pos="8.9800 0.0 0.01224" type="box" size="0.01100 1.000 0.03000" quat="0.981676 0.000000 0.190559 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_187" pos="9.0000 0.0 0.02123" type="box" size="0.01118 1.000 0.03000" quat="0.977756 0.000000 0.209745 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_188" pos="9.0200 0.0 0.03071" type="box" size="0.01129 1.000 0.03000" quat="0.975657 0.000000 0.219303 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_189" pos="9.0400 0.0 0.04018" type="box" size="0.01129 1.000 0.03000" quat="0.975657 0.000000 0.219303 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_190" pos="9.0600 0.0 0.04916" type="box" size="0.01118 1.000 0.03000" quat="0.977756 0.000000 0.209745 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_191" pos="9.0800 0.0 0.05723" type="box" size="0.01100 1.000 0.03000" quat="0.981676 0.000000 0.190559 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_192" pos="9.1000 0.0 0.06403" type="box" size="0.01076 1.000 0.03000" quat="0.986828 0.000000 0.161770 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_193" pos="9.1200 0.0 0.06928" type="box" size="0.01052 1.000 0.03000" quat="0.992305 0.000000 0.123814 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_194" pos="9.1400 0.0 0.07283" type="box" size="0.01033 1.000 0.03000" quat="0.996956 0.000000 0.077964 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_195" pos="9.1600 0.0 0.07462" type="box" size="0.01021 1.000 0.03000" quat="0.999645 0.000000 0.026645 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_196" pos="9.1800 0.0 0.07478" type="box" size="0.01021 1.000 0.03000" quat="0.999851 0.000000 -0.017264 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_197" pos="9.2000 0.0 0.07355" type="box" size="0.01025 1.000 0.03000" quat="0.998711 0.000000 -0.050752 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_198" pos="9.2200 0.0 0.07114" type="box" size="0.01034 1.000 0.03000" quat="0.996693 0.000000 -0.081256 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_rubber_199" pos="9.2400 0.0 0.06761" type="box" size="0.01044 1.000 0.03000" quat="0.994239 0.000000 -0.107189 0.000000" rgba="0.5 0.5 0.5 0" friction="0.5 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_200" pos="9.2600 0.0 0.06310" type="box" size="0.01054 1.000 0.03000" quat="0.991850 0.000000 -0.127413 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_201" pos="9.2800 0.0 0.05780" type="box" size="0.01062 1.000 0.03000" quat="0.989979 0.000000 -0.141211 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_202" pos="9.3000 0.0 0.05194" type="box" size="0.01067 1.000 0.03000" quat="0.988958 0.000000 -0.148193 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_203" pos="9.3200 0.0 0.04581" type="box" size="0.01067 1.000 0.03000" quat="0.988958 0.000000 -0.148193 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_204" pos="9.3400 0.0 0.03971" type="box" size="0.01062 1.000 0.03000" quat="0.989979 0.000000 -0.141211 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_205" pos="9.3600 0.0 0.03396" type="box" size="0.01054 1.000 0.03000" quat="0.991850 0.000000 -0.127413 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_206" pos="9.3800 0.0 0.02888" type="box" size="0.01044 1.000 0.03000" quat="0.994239 0.000000 -0.107189 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_207" pos="9.4000 0.0 0.02477" type="box" size="0.01034 1.000 0.03000" quat="0.996693 0.000000 -0.081256 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_208" pos="9.4200 0.0 0.02186" type="box" size="0.01025 1.000 0.03000" quat="0.998711 0.000000 -0.050752 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <geom name="wave_col_smooth_209" pos="9.4400 0.0 0.02036" type="box" size="0.01021 1.000 0.03000" quat="0.999851 0.000000 -0.017264 0.000000" rgba="0.5 0.5 0.5 0" friction="0.2 0.005 0.0001" group="3" contype="1" conaffinity="1" condim="3"/>
+            <!-- wave end x=9.45, surface_z~0.050 -->
+
+            <!-- 15度上坡: 斜面长4m -->
+            <geom pos="11.3819 0.0 0.5676" type="box" size="2.0 1.0 0.05" quat="0.991445 0.0 -0.130526 0.0" rgba="0.5 0.7 0.6 1" friction="0.8 0.005 0.0001"/>
+
+            <!-- 15度下坡: 斜面长4m -->
+            <geom pos="15.2456 0.0 0.5676" type="box" size="2.0 1.0 0.05" quat="0.991445 0.0 0.130526 0.0" rgba="0.5 0.6 0.7 1" friction="0.8 0.005 0.0001"/>
+
+            <!-- 薄平面连接地面 -->
+            <geom pos="17.7274 0.0 0.02" type="box" size="0.6 1.0 0.02" quat="1.0 0.0 0.0 0.0" rgba="0.6 0.6 0.6 1" friction="0.6 0.005 0.0001"/>
+
+
+            <!-- 崎岖木板障碍区: 5.0m x 2.0m, 板宽4.4-7.2cm, 厚2-3cm, 防堆叠排布, seed=2026, planks=95 -->
+            <geom name="plank_field_base" pos="20.8274 0.0 0.003" type="box" size="2.5 1.0 0.003" quat="1 0 0 0" rgba="0.45 0.38 0.30 0.25" friction="0.6 0.005 0.0001"/>
+            <geom name="wood_plank_00" pos="22.5002 -0.6543 0.01256" type="box" size="0.17668 0.02904 0.01256" quat="0.939079 0.007933 0.007720 0.343524" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_01" pos="22.0234 0.3667 0.01365" type="box" size="0.26967 0.02967 0.01365" quat="0.604363 -0.022999 -0.015185 0.796233" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_02" pos="22.2907 0.3054 0.01225" type="box" size="0.17550 0.03343 0.01225" quat="0.482801 0.003423 -0.034960 0.875025" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_03" pos="23.0287 0.0191 0.01403" type="box" size="0.29719 0.03501 0.01403" quat="0.992677 -0.016395 0.002654 0.119652" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_04" pos="21.7653 0.1237 0.01438" type="box" size="0.20090 0.02840 0.01438" quat="0.998954 0.021492 -0.010087 0.039070" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_05" pos="20.8204 -0.5990 0.01293" type="box" size="0.21911 0.02758 0.01293" quat="0.699910 0.011787 0.023469 0.713748" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_06" pos="20.4638 0.6575 0.01129" type="box" size="0.22874 0.03483 0.01129" quat="0.729265 0.027263 -0.026476 0.683175" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_07" pos="21.7724 0.6255 0.01024" type="box" size="0.19143 0.02381 0.01024" quat="0.986966 0.012457 -0.000403 0.160447" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_08" pos="21.4031 -0.0668 0.01443" type="box" size="0.22750 0.02520 0.01443" quat="0.740139 0.005583 0.057663 0.669954" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_09" pos="19.9565 0.4579 0.01335" type="box" size="0.23639 0.02984 0.01335" quat="0.704613 -0.023296 0.020183 0.708922" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_10" pos="18.6990 0.2426 0.01135" type="box" size="0.22063 0.02612 0.01135" quat="0.591233 -0.003947 -0.002286 0.806488" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_11" pos="20.7618 0.0174 0.01130" type="box" size="0.22853 0.03490 0.01130" quat="0.269672 0.003850 0.030897 0.962449" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_12" pos="22.6722 -0.5727 0.01158" type="box" size="0.28702 0.03364 0.01158" quat="0.468695 0.012293 0.025746 0.882899" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_13" pos="22.3866 -0.0324 0.01484" type="box" size="0.22341 0.03551 0.01484" quat="0.994633 -0.023220 -0.002480 0.100793" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_14" pos="20.5919 -0.8033 0.01206" type="box" size="0.17353 0.03247 0.01206" quat="0.999370 0.008047 0.034569 0.000057" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_15" pos="21.3912 0.4173 0.01124" type="box" size="0.17163 0.03311 0.01124" quat="0.068653 -0.009652 0.017548 0.997440" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_16" pos="22.0771 0.7364 0.01292" type="box" size="0.18167 0.02639 0.01292" quat="0.715020 0.036162 -0.005521 0.698147" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_17" pos="22.5636 0.0076 0.01479" type="box" size="0.19121 0.03023 0.01479" quat="0.990554 0.012096 0.036714 0.131559" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_18" pos="20.4350 0.4499 0.01153" type="box" size="0.26968 0.03481 0.01153" quat="0.684539 0.007573 -0.048678 0.727310" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_19" pos="20.1160 -0.2419 0.01026" type="box" size="0.17486 0.03443 0.01026" quat="0.353725 -0.017565 -0.044037 0.934147" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_20" pos="19.0902 0.7128 0.01163" type="box" size="0.20589 0.02625 0.01163" quat="0.622068 0.040636 0.006587 0.781880" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_21" pos="21.2728 0.2739 0.01168" type="box" size="0.23275 0.02807 0.01168" quat="0.993727 -0.007367 -0.025310 0.108685" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_22" pos="22.8965 -0.5202 0.01258" type="box" size="0.23419 0.03300 0.01258" quat="0.242073 0.003131 -0.012121 0.970177" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_23" pos="20.6807 -0.2684 0.01208" type="box" size="0.22966 0.03292 0.01208" quat="0.725410 -0.043880 -0.008851 0.686860" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_24" pos="19.6300 0.6610 0.01424" type="box" size="0.27154 0.03343 0.01424" quat="0.189378 0.009986 0.012908 0.981769" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_25" pos="22.8847 -0.2163 0.01335" type="box" size="0.26966 0.03389 0.01335" quat="0.969810 0.004603 0.007123 0.243712" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_26" pos="21.0801 0.1041 0.01358" type="box" size="0.23537 0.02354 0.01358" quat="0.943570 -0.013242 -0.024288 0.330015" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_27" pos="19.4158 0.1936 0.01361" type="box" size="0.25584 0.03263 0.01361" quat="0.698849 -0.034888 0.002939 0.714412" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_28" pos="18.8173 -0.1412 0.01130" type="box" size="0.20075 0.02640 0.01130" quat="0.159201 0.011160 0.026230 0.986835" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_29" pos="19.0648 0.3114 0.01011" type="box" size="0.16216 0.02335 0.01011" quat="0.616223 0.036322 0.026913 0.786273" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_30" pos="21.3411 0.6208 0.01327" type="box" size="0.26917 0.03050 0.01327" quat="0.878950 -0.023578 -0.016168 0.476057" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_31" pos="20.1921 0.3346 0.01474" type="box" size="0.28932 0.02745 0.01474" quat="0.772323 -0.046725 -0.018084 0.633252" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_32" pos="20.1043 0.0968 0.01271" type="box" size="0.20464 0.03464 0.01271" quat="0.422722 -0.025013 -0.031060 0.905382" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_33" pos="21.5146 0.2566 0.01177" type="box" size="0.17656 0.02376 0.01177" quat="0.998876 0.008325 -0.011157 0.045300" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_34" pos="19.5451 -0.5893 0.01210" type="box" size="0.21377 0.02535 0.01210" quat="0.657796 -0.015559 0.035028 0.752221" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_35" pos="19.2460 -0.7095 0.01127" type="box" size="0.25573 0.02756 0.01127" quat="0.906788 0.006041 -0.018026 0.421158" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_36" pos="19.7714 0.1992 0.01257" type="box" size="0.25103 0.03546 0.01257" quat="0.375791 -0.018563 -0.012159 0.926439" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_37" pos="23.0264 0.3004 0.01235" type="box" size="0.16160 0.03569 0.01235" quat="0.215957 -0.022516 0.048663 0.974929" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_38" pos="22.2823 0.5485 0.01475" type="box" size="0.18153 0.03451 0.01475" quat="0.450769 0.003379 0.031375 0.892083" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_39" pos="20.1657 0.7728 0.01271" type="box" size="0.18271 0.02610 0.01271" quat="0.955082 0.035059 -0.030303 0.292696" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_40" pos="20.8987 -0.4504 0.01085" type="box" size="0.29706 0.03596 0.01085" quat="0.660905 -0.045434 -0.004658 0.749079" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_41" pos="18.5685 -0.1927 0.01322" type="box" size="0.23210 0.03435 0.01322" quat="0.837302 -0.008651 -0.038654 0.545303" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_42" pos="20.7578 0.5644 0.01493" type="box" size="0.24540 0.02377 0.01493" quat="0.416193 -0.013452 -0.006906 0.909151" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_43" pos="19.1221 0.0284 0.01455" type="box" size="0.25066 0.02687 0.01455" quat="0.265819 0.008278 0.016754 0.963842" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_44" pos="18.9662 -0.0079 0.01390" type="box" size="0.24194 0.02316 0.01390" quat="0.881516 0.032652 -0.007409 0.470966" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_45" pos="22.6956 0.3557 0.01166" type="box" size="0.20550 0.02909 0.01166" quat="0.222514 0.023055 -0.015196 0.974538" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_46" pos="19.2495 0.3804 0.01191" type="box" size="0.21736 0.03325 0.01191" quat="0.513455 -0.003167 -0.041483 0.857107" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_47" pos="20.5804 -0.5128 0.01421" type="box" size="0.27699 0.02648 0.01421" quat="0.551691 -0.046141 -0.001233 0.832771" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_48" pos="22.8292 0.2383 0.01424" type="box" size="0.28921 0.03472 0.01424" quat="0.653663 -0.010014 -0.029675 0.756137" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_49" pos="18.5819 0.0935 0.01362" type="box" size="0.20626 0.03492 0.01362" quat="0.922305 -0.019767 0.004250 0.385934" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_50" pos="22.6036 -0.2522 0.01238" type="box" size="0.21805 0.03289 0.01238" quat="0.997465 -0.026163 -0.031912 0.057966" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_51" pos="19.5359 -0.0618 0.01009" type="box" size="0.27926 0.02576 0.01009" quat="0.906108 0.025987 -0.025054 0.421505" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_52" pos="19.0132 -0.2527 0.01006" type="box" size="0.25694 0.02955 0.01006" quat="0.941147 -0.006306 0.006753 0.337872" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_53" pos="21.8086 0.2957 0.01284" type="box" size="0.18391 0.02633 0.01284" quat="0.638398 -0.010916 -0.041847 0.768490" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_54" pos="23.0562 0.7631 0.01367" type="box" size="0.21873 0.02459 0.01367" quat="0.139957 0.014784 0.013851 0.989950" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_55" pos="22.5838 0.5365 0.01128" type="box" size="0.20864 0.03049 0.01128" quat="0.997609 0.001208 -0.038243 0.057560" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_56" pos="19.4857 -0.3290 0.01377" type="box" size="0.27325 0.02555 0.01377" quat="0.245414 0.019391 -0.015226 0.969105" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_57" pos="19.3199 -0.3951 0.01432" type="box" size="0.18536 0.03584 0.01432" quat="0.082420 0.001425 0.037154 0.995904" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_58" pos="20.8906 0.4729 0.01263" type="box" size="0.18935 0.02911 0.01263" quat="0.910311 0.034421 0.014584 0.412235" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_59" pos="23.0765 -0.1645 0.01163" type="box" size="0.23824 0.03377 0.01163" quat="0.567942 0.025126 -0.012603 0.822589" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_60" pos="18.7346 0.4331 0.01333" type="box" size="0.25198 0.02286 0.01333" quat="0.093118 0.015534 -0.033673 0.994964" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_61" pos="19.4080 -0.6824 0.01229" type="box" size="0.23564 0.02699 0.01229" quat="0.957040 -0.036386 0.000867 0.287663" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_62" pos="21.9784 -0.4985 0.01129" type="box" size="0.25865 0.03339 0.01129" quat="0.954624 0.032048 0.003473 0.296065" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_63" pos="20.4669 -0.1245 0.01496" type="box" size="0.18978 0.02422 0.01496" quat="0.224558 -0.031916 0.028359 0.973525" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_64" pos="21.3075 -0.6139 0.01474" type="box" size="0.24811 0.02817 0.01474" quat="0.160343 0.034168 0.018628 0.986294" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_65" pos="19.2347 -0.5436 0.01311" type="box" size="0.17103 0.03201 0.01311" quat="0.532818 -0.046862 -0.007103 0.844901" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_66" pos="18.6436 0.6750 0.01241" type="box" size="0.24237 0.03027 0.01241" quat="0.822067 -0.036759 -0.028740 0.567476" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_67" pos="19.7475 -0.1120 0.01261" type="box" size="0.17964 0.02537 0.01261" quat="0.403144 -0.026600 -0.040016 0.913874" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_68" pos="20.2311 -0.4345 0.01061" type="box" size="0.23280 0.03534 0.01061" quat="0.992347 -0.031852 -0.011438 0.118751" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_69" pos="20.3668 -0.8149 0.01495" type="box" size="0.17555 0.02348 0.01495" quat="0.951956 -0.029903 0.015674 0.304368" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_70" pos="19.3207 0.6309 0.01042" type="box" size="0.23346 0.03477 0.01042" quat="0.941100 0.024048 0.034327 0.335521" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_71" pos="19.7966 -0.8212 0.01326" type="box" size="0.16658 0.02328 0.01326" quat="0.562814 -0.053767 -0.018445 0.824627" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_72" pos="20.3080 -0.6365 0.01008" type="box" size="0.22496 0.02539 0.01008" quat="0.489031 0.002642 -0.038322 0.871420" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_73" pos="20.8181 -0.1367 0.01483" type="box" size="0.16021 0.02731 0.01483" quat="0.629159 0.009730 -0.006293 0.777190" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_74" pos="22.3504 -0.3994 0.01364" type="box" size="0.19832 0.03277 0.01364" quat="0.397746 0.011379 -0.014691 0.917307" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_75" pos="18.6719 -0.4565 0.01306" type="box" size="0.20384 0.02435 0.01306" quat="0.455505 -0.008834 0.028386 0.889737" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_76" pos="20.3455 0.1830 0.01322" type="box" size="0.21392 0.03042 0.01322" quat="0.888379 -0.013432 0.035436 0.457543" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_77" pos="19.2857 -0.1160 0.01098" type="box" size="0.16524 0.03070 0.01098" quat="0.612332 0.004518 -0.010477 0.790518" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_78" pos="20.2852 0.5239 0.01280" type="box" size="0.27958 0.03320 0.01280" quat="0.211117 0.010711 -0.050442 0.976100" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_79" pos="18.9836 -0.4599 0.01042" type="box" size="0.18653 0.02244 0.01042" quat="0.981269 0.007869 0.012621 0.192070" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_80" pos="19.2020 0.2105 0.01171" type="box" size="0.17354 0.02293 0.01171" quat="0.986555 -0.042911 0.018997 0.156547" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_81" pos="22.1765 -0.3949 0.01301" type="box" size="0.18364 0.03399 0.01301" quat="0.306989 -0.006064 0.031984 0.951156" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_82" pos="20.4654 -0.6860 0.01091" type="box" size="0.26383 0.03047 0.01091" quat="0.575401 0.015302 -0.007426 0.817694" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_83" pos="21.2748 -0.2331 0.01459" type="box" size="0.28211 0.02546 0.01459" quat="0.877037 0.031664 0.029846 0.478447" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_84" pos="20.5046 0.2967 0.01412" type="box" size="0.17491 0.02722 0.01412" quat="0.607376 0.013222 -0.001376 0.794303" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_85" pos="22.8544 0.7644 0.01354" type="box" size="0.17091 0.02447 0.01354" quat="0.660846 -0.032996 -0.023797 0.749418" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_86" pos="22.1948 -0.7054 0.01454" type="box" size="0.17632 0.03597 0.01454" quat="0.600955 0.021280 0.013400 0.798887" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_87" pos="20.6114 0.1211 0.01024" type="box" size="0.18310 0.02756 0.01024" quat="0.276902 -0.012083 -0.002647 0.960818" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_88" pos="22.1488 -0.1026 0.01390" type="box" size="0.26982 0.02602 0.01390" quat="0.911325 0.021124 0.011621 0.410980" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_89" pos="21.7073 -0.7681 0.01381" type="box" size="0.18110 0.02650 0.01381" quat="0.986374 0.002130 -0.033929 0.160969" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_90" pos="21.0607 0.2674 0.01075" type="box" size="0.26976 0.02393 0.01075" quat="0.817792 0.008535 0.003159 0.575442" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_91" pos="21.7908 -0.0368 0.01468" type="box" size="0.29847 0.02683 0.01468" quat="0.121159 0.032720 0.037966 0.991367" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_92" pos="21.8004 -0.4537 0.01474" type="box" size="0.22360 0.03445 0.01474" quat="0.980063 0.040889 0.034266 0.191393" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_93" pos="22.9838 0.5090 0.01127" type="box" size="0.24765 0.02646 0.01127" quat="0.477611 -0.006182 0.007983 0.878513" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="wood_plank_94" pos="20.7915 0.3089 0.01288" type="box" size="0.16598 0.03379 0.01288" quat="0.467034 -0.031151 -0.033014 0.883074" rgba="0.62 0.42 0.22 1" friction="0.7 0.005 0.0001"/>
+            <geom name="plank_field_exit" pos="23.8274 0.0 0.02" type="box" size="0.6 1.0 0.02" quat="1 0 0 0" rgba="0.5 0.6 0.7 1" friction="0.6 0.005 0.0001"/>
+
+            <!-- 楼梯组1(等高5cm) 上行 15级, 踏面深0.3m, 总高0.7500m -->
+            <geom pos="24.5774 0.0 0.025000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="24.8774 0.0 0.075000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="25.1774 0.0 0.125000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="25.4774 0.0 0.175000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="25.7774 0.0 0.225000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="26.0774 0.0 0.275000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="26.3774 0.0 0.325000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="26.6774 0.0 0.375000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="26.9774 0.0 0.425000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="27.2774 0.0 0.475000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="27.5774 0.0 0.525000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="27.8774 0.0 0.575000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="28.1774 0.0 0.625000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="28.4774 0.0 0.675000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="28.7774 0.0 0.725000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <!-- 楼梯组1(等高5cm) 顶端平台 -->
+            <geom pos="29.4274 0.0 0.7300" type="box" size="0.5 1.0 0.02" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+            <!-- 楼梯组1(等高5cm) 下行 15级 -->
+            <geom pos="30.0774 0.0 0.725000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="30.3774 0.0 0.675000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="30.6774 0.0 0.625000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="30.9774 0.0 0.575000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="31.2774 0.0 0.525000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="31.5774 0.0 0.475000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="31.8774 0.0 0.425000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="32.1774 0.0 0.375000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="32.4774 0.0 0.325000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="32.7774 0.0 0.275000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="33.0774 0.0 0.225000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="33.3774 0.0 0.175000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="33.6774 0.0 0.125000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="33.9774 0.0 0.075000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="34.2774 0.0 0.025000" type="box" size="0.15 1.0 0.025000" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.3 0.3 1" friction="0.8 0.005 0.0001"/>
+            <!-- 楼梯组1(等高5cm) 底部连接平面 -->
+            <geom pos="34.9274 0.0 0.02" type="box" size="0.5 1.0 0.02" quat="1.0 0.0 0.0 0.0" rgba="0.8 0.5 0.5 1" friction="0.6 0.005 0.0001"/>
+
+            <!-- 崎岖木板/楼梯组1后连接平面 -->
+            <geom pos="35.8774 0.0 0.02" type="box" size="0.5 1.0 0.02" quat="1.0 0.0 0.0 0.0" rgba="0.5 0.6 0.7 1" friction="0.6 0.005 0.0001"/>
+
+            <!-- 楼梯组2(等高10cm) 上行 15级, 踏面深0.3m, 总高1.5000m -->
+            <geom pos="36.5274 0.0 0.050000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="36.8274 0.0 0.150000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="37.1274 0.0 0.250000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="37.4274 0.0 0.350000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="37.7274 0.0 0.450000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="38.0274 0.0 0.550000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="38.3274 0.0 0.650000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="38.6274 0.0 0.750000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="38.9274 0.0 0.850000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="39.2274 0.0 0.950000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="39.5274 0.0 1.050000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="39.8274 0.0 1.150000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="40.1274 0.0 1.250000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="40.4274 0.0 1.350000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="40.7274 0.0 1.450000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <!-- 楼梯组2(等高10cm) 顶端平台 -->
+            <geom pos="41.3774 0.0 1.4800" type="box" size="0.5 1.0 0.02" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.55 0.45 1" friction="0.6 0.005 0.0001"/>
+            <!-- 楼梯组2(等高10cm) 下行 15级 -->
+            <geom pos="42.0274 0.0 1.450000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="42.3274 0.0 1.350000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="42.6274 0.0 1.250000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="42.9274 0.0 1.150000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="43.2274 0.0 1.050000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="43.5274 0.0 0.950000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="43.8274 0.0 0.850000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="44.1274 0.0 0.750000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="44.4274 0.0 0.650000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="44.7274 0.0 0.550000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="45.0274 0.0 0.450000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="45.3274 0.0 0.350000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="45.6274 0.0 0.250000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="45.9274 0.0 0.150000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="46.2274 0.0 0.050000" type="box" size="0.15 1.0 0.050000" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.35 0.25 1" friction="0.8 0.005 0.0001"/>
+            <!-- 楼梯组2(等高10cm) 底部连接平面 -->
+            <geom pos="46.8774 0.0 0.02" type="box" size="0.5 1.0 0.02" quat="1.0 0.0 0.0 0.0" rgba="0.85 0.55 0.45 1" friction="0.6 0.005 0.0001"/>
+
+            <!-- 楼梯组3(等高15cm) 上行 15级, 踏面深0.3m, 总高2.2500m -->
+            <geom pos="47.5274 0.0 0.075000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="47.8274 0.0 0.225000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="48.1274 0.0 0.375000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="48.4274 0.0 0.525000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="48.7274 0.0 0.675000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="49.0274 0.0 0.825000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="49.3274 0.0 0.975000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="49.6274 0.0 1.125000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="49.9274 0.0 1.275000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="50.2274 0.0 1.425000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="50.5274 0.0 1.575000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="50.8274 0.0 1.725000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="51.1274 0.0 1.875000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="51.4274 0.0 2.025000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="51.7274 0.0 2.175000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <!-- 楼梯组3(等高15cm) 顶端平台 -->
+            <geom pos="52.3774 0.0 2.2300" type="box" size="0.5 1.0 0.02" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.45 0.5 1" friction="0.6 0.005 0.0001"/>
+            <!-- 楼梯组3(等高15cm) 下行 15级 -->
+            <geom pos="53.0274 0.0 2.175000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="53.3274 0.0 2.025000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="53.6274 0.0 1.875000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="53.9274 0.0 1.725000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="54.2274 0.0 1.575000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="54.5274 0.0 1.425000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="54.8274 0.0 1.275000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="55.1274 0.0 1.125000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="55.4274 0.0 0.975000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="55.7274 0.0 0.825000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="56.0274 0.0 0.675000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="56.3274 0.0 0.525000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="56.6274 0.0 0.375000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="56.9274 0.0 0.225000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <geom pos="57.2274 0.0 0.075000" type="box" size="0.15 1.0 0.075000" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.25 0.35 1" friction="0.8 0.005 0.0001"/>
+            <!-- 楼梯组3(等高15cm) 底部连接平面 -->
+            <geom pos="57.8774 0.0 0.02" type="box" size="0.5 1.0 0.02" quat="1.0 0.0 0.0 0.0" rgba="0.75 0.45 0.5 1" friction="0.6 0.005 0.0001"/>
+        </body>
+        <camera name="track" mode="trackcom" pos="0 -2.3 1.6" xyaxes="1 0 0 0 0.707 0.707"/>
+        <light directional="true" diffuse=".8 .8 .8" pos="0 0 10" dir="0 0 -10"/>
+
+        <body name="base_Link" pos="2.75 0.0 0.77">
+            <inertial pos="0.0124578 0.00015983 0.0024464" quat="0.970019 0.00567349 -0.242946 0.00285921" mass="9.427" diaginertia="0.151998 0.109274 0.0799176" />
+            <joint type="free" limited="false" damping="0.0000" stiffness="0.0000" armature="0"/>
+            <site name="imu" pos="0 0 0"/>
+            <geom class="visual" rgba="0.79216 0.81961 0.93333 1" mesh="base_Link" />
+            <geom name="base_collision" size="0.1325 0.13 0.09" pos="0 0 0.1" type="box" rgba="0 0 1 0"/>
+
+            <body name="abad_L_Link" pos="0.02376 0.105 -0.0938">
+                <inertial pos="-0.069561 0.044266 0.000691" quat="0.59523 0.576026 0.401757 0.390496" mass="1.48" diaginertia="0.00252254 0.00206107 0.0013935" />
+                <joint name="abad_L_Joint" pos="0 0 0" axis="1 0 0" limited="true" range="-0.38397 1.39626" />
+                <geom class="visual" rgba="0.79216 0.81961 0.93333 1" mesh="abad_L_Link" />
+                <geom name="abad_L_collision" size="0.05 0.025" pos="-0.08 0 0" quat="0.707388 0.706825 0 0" type="cylinder" rgba="0 0 1 0" />
+
+                <body name="hip_L_Link" pos="-0.077 0.0205 0">
+                    <inertial pos="-0.02819 -0.047565 -0.039447" quat="0.829148 0.203367 0.217364 0.47319" mass="2.257" diaginertia="0.0233339 0.0230357 0.00269373" />
+                    <joint name="hip_L_Joint" pos="0 0 0" axis="0 1 0" limited="true" range="-1.01229 1.39626" />
+                    <geom class="visual" rgba="1 1 1 1" mesh="hip_L_Link" />
+                    <geom name="hip_L_collision" size="0.035 0.09" pos="-0.1 -0.02 -0.14" quat="0.965093 0 0.261909 0" type="cylinder" rgba="0 0 1 0" />
+
+                    <body name="knee_L_Link" pos="-0.15 -0.0205 -0.25981">
+                        <inertial pos="0.0771498 0.00111167 -0.126772" quat="0.666731 -0.193525 -0.183017 0.696077" mass="0.730001" diaginertia="0.00970745 0.00963304 0.000230446" />
+                        <joint name="knee_L_Joint" pos="0 0 0" axis="0 -1 0" limited="true" range="-0.872665 1.36136" />
+                        <geom class="visual" rgba="0.79216 0.81961 0.93333 1" mesh="knee_L_Link" />
+                        <geom name="knee_L_collision" size="0.015 0.13" pos="0.078 0 -0.12" quat="0.962425 0 -0.271547 0" type="cylinder" rgba="0 0 1 0"/>
+
+                        <geom class="visual" pos="0.150 0 -0.2598" rgba="0.26667 0.26667 0.26667 1" mesh="foot_L_Link" />
+                        <geom name="foot_L_collision" type="sphere" pos="0.150 0 -0.2598" size="0.032" rgba="0 0 1 0" />
+                    </body>
+                </body>
+            </body>
+
+            <body name="abad_R_Link" pos="0.02376 -0.105 -0.0938">
+                <inertial pos="-0.069561 -0.044266 0.000691" quat="0.390496 0.401757 0.576026 0.59523" mass="1.56" diaginertia="0.00252254 0.00206107 0.0013935" />
+                <joint name="abad_R_Joint" pos="0 0 0" axis="1 0 0" limited="true" range="-1.39626 0.38397" />
+                <geom class="visual" rgba="0.79216 0.81961 0.93333 1" mesh="abad_R_Link" />
+                <geom name="abad_R_collision" size="0.05 0.025" pos="-0.08 0 0" quat="0.707388 0.706825 0 0" type="cylinder" rgba="0 0 1 0" />
+
+                <body name="hip_R_Link" pos="-0.077 -0.0205 0">
+                    <inertial pos="-0.02819 0.047565 -0.039447" quat="0.47319 0.217364 0.203367 0.829148" mass="2.257" diaginertia="0.0233339 0.0230357 0.00269373" />
+                    <joint name="hip_R_Joint" pos="0 0 0" axis="0 -1 0" limited="true" range="-1.39626 1.01229" />
+                    <geom class="visual" rgba="1 1 1 1" mesh="hip_R_Link" />
+                    <geom name="hip_R_collision" size="0.035 0.09" pos="-0.1 0.02 -0.14" quat="0.965093 0 0.261909 0" type="cylinder" rgba="0 0 1 0" />
+
+                    <body name="knee_R_Link" pos="-0.15 0.0205 -0.25981">
+                        <inertial pos="0.0788284 -0.00108562 -0.129755" quat="0.695998 -0.183173 -0.19362 0.666742" mass="0.684001" diaginertia="0.00958026 0.00950594 0.000230352" />
+                        <joint name="knee_R_Joint" pos="0 0 0" axis="0 1 0" limited="true" range="-1.36136 0.872665" />
+                        <geom class="visual" rgba="0.79216 0.81961 0.93333 1" mesh="knee_R_Link" />
+                        <geom name="knee_R_collision" size="0.015 0.13" pos="0.078 0 -0.12" quat="0.962425 0 -0.271547 0" type="cylinder" rgba="0 0 1 0"/>
+
+                        <geom class="visual" pos="0.150 0 -0.2598" rgba="0.26667 0.26667 0.26667 1" mesh="foot_R_Link" />
+                        <geom name="foot_R_collision" type="sphere" pos="0.150 0 -0.2598" size="0.032" rgba="0 0 1 0" />
+                    </body>
+                </body>
+            </body>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <motor name="abad_L_Joint"  gear="1"  joint="abad_L_Joint" ctrllimited='true' ctrlrange='-80 80'/>
+        <motor name="hip_L_Joint"   gear="1"  joint="hip_L_Joint" ctrllimited='true' ctrlrange='-80 80'/>
+        <motor name="knee_L_Joint"  gear="1"  joint="knee_L_Joint" ctrllimited='true' ctrlrange='-80 80'/>
+        <motor name="abad_R_Joint"  gear="1"  joint="abad_R_Joint" ctrllimited='true' ctrlrange='-80 80' />
+        <motor name="hip_R_Joint"   gear="1"  joint="hip_R_Joint" ctrllimited='true' ctrlrange='-80 80' />
+        <motor name="knee_R_Joint"  gear="1"  joint="knee_R_Joint" ctrllimited='true' ctrlrange='-80 80'/>
+    </actuator>
+
+    <sensor>
+        <framequat name="quat" objtype="site" objname="imu"/>
+        <gyro name="gyro" site="imu"/>
+        <accelerometer name="acc" site="imu"/>
+        <jointpos name="abad_L_Joint"    joint="abad_L_Joint" />
+        <jointpos name="hip_L_Joint"     joint="hip_L_Joint" />
+        <jointpos name="knee_L_Joint"    joint="knee_L_Joint" />
+        <jointpos name="abad_R_Joint"    joint="abad_R_Joint" />
+        <jointpos name="hip_R_Joint"     joint="hip_R_Joint" />
+        <jointpos name="knee_R_Joint"    joint="knee_R_Joint" />
+    </sensor>
+
+</mujoco>
